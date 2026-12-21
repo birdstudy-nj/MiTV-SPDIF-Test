@@ -1,2 +1,2 @@
-# MiTV-SPDIF-Test
-Android TV SPDIF audio passthrough test
+# MiTV SPDIF Test v0.1 Legacy
+For Xiaomi L65M5-AD, API 21+. Native Android MediaPlayer baseline test only. Does not force AC3/DTS passthrough or implement IEC61937. Upload files preserving directories; GitHub Actions builds APK. Test the same AC3 5.1 file used successfully in Dangbei/MX Player and check receiver Dolby Digital indicator. Report Android version, picture/sound, and errors.
