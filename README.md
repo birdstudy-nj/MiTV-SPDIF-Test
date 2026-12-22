@@ -1,15 +1,5 @@
-# MiTV SPDIF Test v0.2
+# MiTV SPDIF Test v0.3 SMB compatibility
 
-Android 6.0.1 / API 23 test app for Xiaomi L65M5-AD. Sources: locally mounted USB (including NTFS when the TV firmware mounts it) and SMB2/SMB3 using SMBJ. Plays through native Android MediaPlayer. SMB is proxied to localhost HTTP with Range support. This is a diagnostic prototype, not a hardened network server. The proxy binds to loopback only.
+For Windows Server 2008 SMB1/SMB2 and newer SMB3 shares. Uses jcifs-ng, with SMB1 fallback permitted. Enter IP, username, password. Share and Domain are optional. If Share is blank, browse the server root and select a share. Domain blank is passed as blank; Windows local accounts may require the server's computer name as domain if authentication fails.
 
-## Build
-Upload all files preserving `.github/workflows/build-apk.yml`. GitHub Actions builds `app-debug.apk`.
-
-## Test
-1. On Android 6, allow storage permission when requested. Choose USB and browse the `/storage` mounts.
-2. For SMB, enter host/IP, share name, domain (optional), username and password. The share is the name only, not a `smb://` URL.
-3. Open an AC3 5.1 movie that is known to passthrough in Dangbei or MX Player.
-4. Observe video, sound, receiver's actual Dolby Digital/DTS/PCM indicator. Android MediaPlayer may decode to PCM; this build does NOT force passthrough.
-5. Do not expose SMB passwords on screenshots. Credentials are held only in app memory and not persisted.
-
-SMB network playback is read in blocks using an in-process loopback HTTP Range proxy. One video stream at a time. Requires the SMB server to support SMB2 or SMB3. SMB1-only servers are not supported.
+The password is passed through NtlmPasswordAuthenticator, not inserted into the URL. This is a diagnostic prototype; do not expose SMB1 to the internet. Android 6.0.1 target. USB browser scans mounted storage. SMB playback is proxied to localhost HTTP with byte ranges; the native MediaPlayer does not guarantee passthrough. Build through GitHub Actions. Report the exact error shown, but never share your password.
